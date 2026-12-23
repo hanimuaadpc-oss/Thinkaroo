@@ -1,0 +1,280 @@
+import { Category, HomeBanner, Product } from "@/lib/types";
+
+/**
+ * SAMPLE CATALOG DATA (Clearly marked sample products for development & preview).
+ * Replace or manage via /admin/products once Supabase is connected.
+ */
+export const SAMPLE_CATEGORIES: Category[] = [
+  {
+    id: "cat-notebooks",
+    name: "Notebooks & Journals",
+    slug: "notebooks",
+    description: "Dot-grid, ruled, and blank journals with thick 120gsm paper.",
+    image_url: null,
+    sort_order: 1,
+    is_active: true,
+  },
+  {
+    id: "cat-pens",
+    name: "Gel Pens & Markers",
+    slug: "pens-markers",
+    description: "Smooth pastel gel pens, dual-tip brush pens, and highlighters.",
+    image_url: null,
+    sort_order: 2,
+    is_active: true,
+  },
+  {
+    id: "cat-stickers",
+    name: "Stickers & Washi",
+    slug: "stickers-washi",
+    description: "Cute die-cut sticker sheets and pastel washi tape sets.",
+    image_url: null,
+    sort_order: 3,
+    is_active: true,
+  },
+  {
+    id: "cat-desk",
+    name: "Desk Organizers",
+    slug: "desk-organizers",
+    description: "Aesthetic pen stands, memo pads, and sticky note cubes.",
+    image_url: null,
+    sort_order: 4,
+    is_active: true,
+  },
+  {
+    id: "cat-gifts",
+    name: "Gift Sets",
+    slug: "gift-sets",
+    description: "Curated stationery boxes ready to gift.",
+    image_url: null,
+    sort_order: 5,
+    is_active: true,
+  },
+];
+
+export const SAMPLE_BANNERS: HomeBanner[] = [
+  {
+    id: "banner-1",
+    title: "Cute stationery for bright ideas",
+    subtitle:
+      "Pastel notebooks, smooth gel pens, and joyful desk essentials designed to make every study and work session feel lighter.",
+    cta_text: "Shop now",
+    cta_link: "/shop",
+    image_url: "/images/hero-stationery.jpg",
+    sort_order: 1,
+    is_active: true,
+  },
+];
+
+export const SAMPLE_PRODUCTS: Product[] = [
+  {
+    id: "prod-1",
+    category_id: "cat-notebooks",
+    name: "Sunshine Dot-Grid Journal",
+    slug: "sunshine-dot-grid-journal",
+    description:
+      "A5 lay-flat journal with 160 pages of 120gsm cream paper, rounded corners, and a soft-touch pastel cover.",
+    base_price_paise: 39900,
+    is_new_arrival: true,
+    is_bestseller: true,
+    is_gift_set: false,
+    is_active: true,
+    category: SAMPLE_CATEGORIES[0],
+    variants: [
+      {
+        id: "var-1a",
+        product_id: "prod-1",
+        name: "Sunshine Yellow",
+        sku: "THK-NB-SUN",
+        price_paise: 39900,
+        stock_qty: 24,
+        is_active: true,
+      },
+      {
+        id: "var-1b",
+        product_id: "prod-1",
+        name: "Sky Blue",
+        sku: "THK-NB-SKY",
+        price_paise: 39900,
+        stock_qty: 18,
+        is_active: true,
+      },
+    ],
+    images: [
+      {
+        id: "img-1",
+        product_id: "prod-1",
+        storage_path: "",
+        url: "/images/prod-journal.jpg",
+        alt_text: "Sunshine Dot-Grid Journal",
+        sort_order: 0,
+      },
+    ],
+  },
+  {
+    id: "prod-2",
+    category_id: "cat-pens",
+    name: "Pastel Gel Pen Set (Pack of 6)",
+    slug: "pastel-gel-pen-set",
+    description:
+      "0.5mm quick-dry gel ink in six soft pastel shades. No smudging, comfortable matte grip.",
+    base_price_paise: 24900,
+    is_new_arrival: true,
+    is_bestseller: true,
+    is_gift_set: false,
+    is_active: true,
+    category: SAMPLE_CATEGORIES[1],
+    variants: [
+      {
+        id: "var-2a",
+        product_id: "prod-2",
+        name: "Pastel Mix (6 Pens)",
+        sku: "THK-PEN-PAS6",
+        price_paise: 24900,
+        stock_qty: 40,
+        is_active: true,
+      },
+    ],
+    images: [
+      {
+        id: "img-2",
+        product_id: "prod-2",
+        storage_path: "",
+        url: "/images/prod-pens.jpg",
+        alt_text: "Pastel Gel Pen Set",
+        sort_order: 0,
+      },
+    ],
+  },
+  {
+    id: "prod-3",
+    category_id: "cat-stickers",
+    name: "Roo & Friends Sticker Pack",
+    slug: "roo-friends-sticker-pack",
+    description:
+      "Waterproof matte vinyl stickers featuring cheerful study icons, stars, and everyday reminders.",
+    base_price_paise: 14900,
+    is_new_arrival: true,
+    is_bestseller: false,
+    is_gift_set: false,
+    is_active: true,
+    category: SAMPLE_CATEGORIES[2],
+    variants: [
+      {
+        id: "var-3a",
+        product_id: "prod-3",
+        name: "3 Sheets (30+ Stickers)",
+        sku: "THK-STK-ROO3",
+        price_paise: 14900,
+        stock_qty: 55,
+        is_active: true,
+      },
+    ],
+    images: [],
+  },
+  {
+    id: "prod-4",
+    category_id: "cat-desk",
+    name: "Cloud Weekly Desk Planner Pad",
+    slug: "cloud-weekly-desk-planner",
+    description:
+      "52 tear-off A4 sheets to map your week, top priorities, and habit tracker.",
+    base_price_paise: 29900,
+    is_new_arrival: false,
+    is_bestseller: true,
+    is_gift_set: false,
+    is_active: true,
+    category: SAMPLE_CATEGORIES[3],
+    variants: [
+      {
+        id: "var-4a",
+        product_id: "prod-4",
+        name: "Sky & Sunshine",
+        sku: "THK-DSK-WPL",
+        price_paise: 29900,
+        stock_qty: 15,
+        is_active: true,
+      },
+    ],
+    images: [
+      {
+        id: "img-4",
+        product_id: "prod-4",
+        storage_path: "",
+        url: "/images/prod-planner.jpg",
+        alt_text: "Cloud Weekly Desk Planner Pad",
+        sort_order: 0,
+      },
+    ],
+  },
+  {
+    id: "prod-5",
+    category_id: "cat-gifts",
+    name: "Bright Ideas Stationery Gift Box",
+    slug: "bright-ideas-gift-box",
+    description:
+      "Includes 1 Dot-Grid Journal, 1 Pastel Gel Pen Set, 2 Washi Tapes, and a Sticker Pack in a keepsake box.",
+    base_price_paise: 89900,
+    is_new_arrival: false,
+    is_bestseller: true,
+    is_gift_set: true,
+    is_active: true,
+    category: SAMPLE_CATEGORIES[4],
+    variants: [
+      {
+        id: "var-5a",
+        product_id: "prod-5",
+        name: "Apricot Edition",
+        sku: "THK-GFT-APR",
+        price_paise: 89900,
+        stock_qty: 10,
+        is_active: true,
+      },
+      {
+        id: "var-5b",
+        product_id: "prod-5",
+        name: "Sky Edition",
+        sku: "THK-GFT-SKY",
+        price_paise: 89900,
+        stock_qty: 8,
+        is_active: true,
+      },
+    ],
+    images: [
+      {
+        id: "img-5",
+        product_id: "prod-5",
+        storage_path: "",
+        url: "/images/prod-giftbox.jpg",
+        alt_text: "Bright Ideas Stationery Gift Box",
+        sort_order: 0,
+      },
+    ],
+  },
+  {
+    id: "prod-6",
+    category_id: "cat-gifts",
+    name: "Study Buddy Mini Gift Set",
+    slug: "study-buddy-mini-gift-set",
+    description:
+      "A compact gift set with a pocket memo pad, 3 pastel highlighters, and a cute sticker sheet.",
+    base_price_paise: 49900,
+    is_new_arrival: true,
+    is_bestseller: false,
+    is_gift_set: true,
+    is_active: true,
+    category: SAMPLE_CATEGORIES[4],
+    variants: [
+      {
+        id: "var-6a",
+        product_id: "prod-6",
+        name: "Standard Pack",
+        sku: "THK-GFT-MIN",
+        price_paise: 49900,
+        stock_qty: 20,
+        is_active: true,
+      },
+    ],
+    images: [],
+  },
+];
