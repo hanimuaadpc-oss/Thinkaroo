@@ -39,10 +39,10 @@ export function Navbar() {
         {siteMessages.announcementBar}
       </div>
 
-      {/* Main Header Row: Search | Centered Logo | Account/Wishlist/Bag */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-8">
-        {/* Left: Search */}
-        <div className="flex flex-1 items-center gap-2">
+      {/* Main Header Row: Logo (Left Corner) | Elegant THINKAROO Text (Center) | Search/Sign in/Wishlist/Bag (Right) */}
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-8">
+        {/* Left Corner: Mobile Menu + Transparent Thinkaroo Logo */}
+        <div className="flex flex-1 items-center gap-2.5">
           <button
             type="button"
             onClick={() => setOpen(!open)}
@@ -52,24 +52,31 @@ export function Navbar() {
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
 
+          <Link href="/" aria-label="Thinkaroo Home" className="shrink-0">
+            <ThinkarooLogo width={76} />
+          </Link>
+        </div>
+
+        {/* Center: Exact Serif Thinkaroo® Wordmark */}
+        <Link
+          href="/"
+          className="shrink-0 font-serif text-3xl font-medium tracking-tight text-ink whitespace-nowrap transition-opacity hover:opacity-80"
+        >
+          Thinkaroo
+          <sup className="ml-0.5 font-body text-[11px] font-normal">®</sup>
+        </Link>
+
+        {/* Right: Search, Sign in, Wishlist, Bag */}
+        <div className="flex flex-1 items-center justify-end gap-3 sm:gap-5">
           <button
             type="button"
             onClick={() => setSearchOpen(!searchOpen)}
             aria-label="Search"
-            className="hidden items-center gap-2 text-sm text-ink/85 hover:text-ink md:flex"
+            className="hidden items-center gap-1.5 text-sm text-ink/85 hover:text-ink md:flex"
           >
             <Search className="h-4 w-4 stroke-[1.5]" />
-            <span>Search</span>
           </button>
-        </div>
 
-        {/* Center: Exact Unmodified Logo */}
-        <Link href="/" aria-label="Thinkaroo Home" className="shrink-0">
-          <ThinkarooLogo width={132} />
-        </Link>
-
-        {/* Right: Sign in, Wishlist, Bag */}
-        <div className="flex flex-1 items-center justify-end gap-3 sm:gap-5">
           <Link
             href="/account"
             aria-label="Account"

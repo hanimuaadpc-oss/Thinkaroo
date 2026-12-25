@@ -8,12 +8,11 @@ interface ThinkarooLogoProps {
 }
 
 /**
- * Renders the exact Thinkaroo logo from /images/thinkaroo-logo.png
+ * Renders the exact transparent Thinkaroo logo from /images/thinkaroo-logo.png
  * without stretching, recoloring, or adding effects, per the Brand Kit.
- * Shows a clean wordmark fallback if the PNG file hasn't been added yet.
  */
 export function ThinkarooLogo({
-  width = 140,
+  width = 120,
   withBadge = false,
 }: ThinkarooLogoProps) {
   const [imgError, setImgError] = useState(false);
@@ -27,8 +26,8 @@ export function ThinkarooLogo({
   }, []);
 
   const inner = imgError ? (
-    <span className="font-serif text-3xl font-medium tracking-tight text-ink whitespace-nowrap">
-      Thinkaroo<sup className="ml-0.5 font-body text-[11px] font-normal">®</sup>
+    <span className="font-serif text-2xl font-medium tracking-tight text-ink whitespace-nowrap">
+      Thinkaroo<sup className="ml-0.5 font-body text-[10px] font-normal">®</sup>
     </span>
   ) : (
     // eslint-disable-next-line @next/next/no-img-element
@@ -37,7 +36,7 @@ export function ThinkarooLogo({
       src="/images/thinkaroo-logo.png"
       alt="Thinkaroo"
       style={{ width: `${width}px`, height: "auto" }}
-      className="block select-none"
+      className="block select-none object-contain"
       onError={() => setImgError(true)}
     />
   );
@@ -50,5 +49,5 @@ export function ThinkarooLogo({
     );
   }
 
-  return <span className="inline-flex items-center p-1.5">{inner}</span>;
+  return <span className="inline-flex items-center">{inner}</span>;
 }

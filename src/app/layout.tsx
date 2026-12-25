@@ -5,6 +5,7 @@ import { StoreProvider } from "@/context/StoreContext";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ThinkuChat } from "@/components/ThinkuChat";
+import { IntroSplash } from "@/components/IntroSplash";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -22,7 +23,11 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: "Thinkaroo | Cute, Aesthetic Stationery (thinkaroo.in)",
   description:
-    "Pastel hardcover journals, smooth gel pens, stickers, and curated stationery gift sets. Shipping across India.",
+    "Building Creative Minds — Pastel hardcover journals, smooth gel pens, stickers, and curated stationery gift sets. Shipping across India.",
+  icons: {
+    icon: "/images/thinkaroo-logo.png",
+    apple: "/images/thinkaroo-logo.png",
+  },
 };
 
 export default function RootLayout({
@@ -37,6 +42,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-white text-ink">
         <StoreProvider>
+          <IntroSplash />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
